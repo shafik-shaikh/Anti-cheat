@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Anti-Cheat Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>🛡️ Anti-Cheat Guard</h1>
+
+    <div id="status-row">
+      <span id="status-dot"></span>
+      <span id="status-text">Checking…</span>
+    </div>
+
+    <button id="toggle-btn" type="button">Arm this tab</button>
+
+    <h2>Violations tracked (<span id="violation-count">0</span>)</h2>
+    <ul id="violation-list"></ul>
+
+    <div class="button-row">
+      <button id="reset-btn" type="button">Reset log</button>
+      <button id="options-btn" type="button">Settings</button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

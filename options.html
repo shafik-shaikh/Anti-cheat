@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Anti-Cheat Guard — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <h1>🛡️ Anti-Cheat Guard — Settings</h1>
+    <p class="hint">
+      Violations are logged and shown in the toolbar popup for review — there
+      is no violation count that locks the session. The specific action a
+      block (blocked keys, no fullscreen exit, etc.) already takes is the
+      only enforcement.
+    </p>
+
+    <section>
+      <h2>Protected URL patterns</h2>
+      <p class="hint">
+        Pages matching any pattern below will auto-arm as soon as they load.
+        Use <code>*</code> as a wildcard, e.g. <code>*://exam.mysite.com/*</code>.
+        Leave empty to only arm manually from the toolbar popup.
+      </p>
+      <ul id="pattern-list"></ul>
+      <div class="add-row">
+        <input id="pattern-input" type="text" placeholder="*://exam.mysite.com/*" />
+        <button id="add-pattern-btn" type="button">Add</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Strict mode</h2>
+      <label class="checkbox-row">
+        <input id="strict-mode" type="checkbox" />
+        Automatically close stray new tabs and re-focus the protected tab
+      </label>
+    </section>
+
+    <section>
+      <h2>Supervisor exit PIN</h2>
+      <p class="hint">
+        While armed, <code>Shift+F2</code> prompts for this PIN to disarm
+        the session and exit fullscreen. The extension ships with the
+        default PIN <code>304</code> already active — change it below.
+        The PIN is stored as a SHA-256 hash, never in plain text —
+        anyone who knows it can exit, so share it only with supervisors.
+      </p>
+      <div class="add-row">
+        <input id="pin-input" type="password" placeholder="New PIN" autocomplete="new-password" />
+        <button id="save-pin-btn" type="button">Set PIN</button>
+      </div>
+      <p id="pin-status" class="hint"></p>
+    </section>
+
+    <button id="save-btn" type="button">Save settings</button>
+    <span id="save-status"></span>
+
+    <script src="options.js"></script>
+  </body>
+</html>
